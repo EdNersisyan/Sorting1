@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="practice_task8'.css">
+    <title>Practice_task8'</title>
+</head>
+<body>
+<div class="main">
+    <table>
+        <tr>
+            <td id="td1">
+                <div class="first" id="div1">1</div>
+            </td>
+            <td id="td2">
+                <div class="second" id="div2">2</div>
+            </td>
+            <td id="td3">
+                <div class="third" id="div3">3</div>
+            </td>
+            <td  id="td4">
+                <div class="fourth" id="div4">4</div>
+            </td>
+            <td id="td5">
+                <div class="fifth" id="div5">5</div>
+            </td>
+            <td id="td6">
+                <div class="sixth" id="div6">6</div>
+            </td>
+            <td>
+                <input type="text" class="mek" id="mek" placeholder="Input number">
+            </td>
+            <td>
+                <input type="text" class="erku" id="erku" placeholder="Input number">
+            </td>
+            <td>
+                <button class="try" onclick="try1()">Try</button>
+            </td>
+        </tr>
+    </table>
+</div>
+<script>
+    function try1(){
+        /*document.getElementById("first").style.animation = "left 2s ease-in-out";
+        document.getElementById("first").style.animationFillMode = "forwards";
+        document.getElementById("second").style.animation = "right 2s ease-in-out";
+        document.getElementById("second").style.animationFillMode = "forwards";*/
+
+
+        var num1 = document.getElementById("mek").value;
+        var num2 = document.getElementById("erku").value;
+
+        var first = document.getElementById("div" + num1);
+        var second = document.getElementById("div" + num2);
+
+
+        var pix1 = (num2 - num1) * 62;
+        first.style.setProperty('--x', pix1 + 'px');
+        first.style.animation = "right 2s ease-in-out";
+        first.style.animationFillMode = "forwards";
+
+        var pix2 = (num2 - num1) * 62;
+        second.style.setProperty('--x', '-' + pix2 + 'px');
+        second.style.animation = "left 2s ease-in-out";
+        second.style.animationFillMode = "forwards";
+    }
+</script>
+</body>
+</html>

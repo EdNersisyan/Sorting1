@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Practice_task8</title>
+</head>
+<body>
+<div class="main">
+    <input type="text" id="nums" placeholder="Input numbers">
+    <button class="sort" onclick="sort1()">Sort</button>
+    <input type="text" id="answer">
+</div>
+<script>
+
+    function sort1(){
+        var numbers = document.getElementById("nums").value.split(",");
+        var nums = [];
+        for(var p = 0; p < numbers.length; p++){
+            nums[p] = parseInt(numbers[p])
+        }
+
+        for (var i = 0; i < nums.length ; i++) {
+            for(var j = 0 ; j < (nums.length - i - 1); j++){
+                if (nums[j] > nums[j + 1]) {
+                    var variable = nums[j];
+                    nums[j] = nums[j+1];
+                    nums[j + 1] = variable;
+                }
+            }
+        }
+        document.getElementById("answer").value = nums;
+    }
+</script>
+</body>
+</html>
